@@ -92,10 +92,10 @@ h3{ font-size:1.75rem }
 
 /* ---------- abertura ---------- */
 .intro{ position:fixed; inset:0; z-index:120; background:var(--bg); display:grid; place-items:center; overflow:hidden }
-.intro canvas{ position:absolute; inset:0; width:100%; height:100% }
-.intro .marca{ position:relative; width:min(72vw, 34rem); display:grid; justify-items:center; gap:1.4rem }
+.intro .marca{ position:relative; width:min(78vw, 36rem); display:grid; justify-items:center; gap:1.6rem }
 .intro .txt{ width:100%; clip-path:inset(0 100% 0 0) }
-.intro .fig{ width:28%; opacity:0; transform:translateY(16px) }
+.intro .fig{ width:30%; opacity:0; transform:translateY(16px);
+  -webkit-mask-image:linear-gradient(to bottom, #000 82%, transparent); mask-image:linear-gradient(to bottom, #000 82%, transparent) }
 .intro .toque{ position:absolute; bottom:max(24px, env(safe-area-inset-bottom)); left:0; right:0; text-align:center; font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; color:var(--tinta-2); opacity:.7 }
 html:not(.js) .intro, .sem-intro .intro, .rm .intro{ display:none }
 
@@ -157,7 +157,7 @@ html:not(.js) .intro, .sem-intro .intro, .rm .intro{ display:none }
 .hero .selo i{ width:10px; height:10px; border-radius:50%; background:var(--marca); box-shadow:0 0 0 4px var(--marca-tint) }
 @media (min-width:901px){
   .hero .wrap{ grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:4rem; padding-bottom:3rem }
-  .hero .foto{ width:min(100%, 30rem, 62vh); justify-self:end }
+  .hero .foto{ width:min(100%, 30rem, 62vh); justify-self:center }
   .hero .logo-h{ width:min(17rem, 34vh) }
 }
 @media (max-width:900px){
@@ -166,7 +166,6 @@ html:not(.js) .intro, .sem-intro .intro, .rm .intro{ display:none }
   .hero .logo-h{ width:min(11.5rem, 52vw) }
   .hero .acoes .bt-sec{ display:none }
   .hero .wrap{ gap:1.5rem; padding-bottom:6.5rem }
-  .hero .fios{ opacity:.55 }
 }
 
 /* ---------- seções ---------- */
@@ -177,11 +176,9 @@ section{ position:relative; padding:clamp(5rem, 10vw, 8.5rem) 0; scroll-margin-t
 /* serviços */
 .servicos{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(14px, 2vw, 28px) }
 @media (min-width:901px){ .servicos{ grid-template-columns:repeat(3, minmax(0,1fr)) } }
-.serv{ display:grid; gap:.9rem; text-decoration:none }
+.serv{ display:grid; gap:.9rem; align-content:start; text-decoration:none }
 .serv .arco{ aspect-ratio:3/4 }
-.serv:nth-child(3n+2) .arco{ margin-top:clamp(0px, 3vw, 2.5rem) }
-@media (max-width:900px){ .serv:nth-child(3n+2) .arco{ margin-top:0 } .serv:nth-child(even){ transform:translateY(1.6rem) } .servicos{ padding-bottom:1.6rem } }
-.serv h3{ font-size:clamp(1.45rem, 2.3vw, 2rem); display:flex; justify-content:space-between; align-items:baseline; gap:.2rem .5rem; flex-wrap:wrap }
+.serv h3{ font-size:clamp(1.45rem, 2.3vw, 2rem); display:flex; flex-direction:column; align-items:flex-start; gap:.25rem }
 .serv h3 span{ font-family:var(--sans); font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--marca-ink); white-space:nowrap }
 .serv p{ font-size:.95rem; color:var(--tinta-2); line-height:1.45 }
 .serv:hover h3{ color:var(--marca-ink) }
@@ -198,9 +195,8 @@ section{ position:relative; padding:clamp(5rem, 10vw, 8.5rem) 0; scroll-margin-t
 .esp .rot{ color:var(--mel-2) }
 .esp h2 em{ color:var(--mel) }
 .esp .lead{ color:#CDB8AF }
-.esp .trio{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(10px, 2vw, 28px); align-items:end; margin-top:clamp(2.5rem, 5vw, 4rem) }
+.esp .trio{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(10px, 2vw, 28px); align-items:start; margin-top:clamp(2.5rem, 5vw, 4rem) }
 .esp .trio .arco{ aspect-ratio:9/15; background:var(--cacau-2) }
-.esp .trio figure:nth-child(2){ transform:translateY(-12%) }
 .esp figcaption{ margin-top:.8rem; font-size:.85rem; color:#B9A39A; letter-spacing:.04em }
 .esp .gradiente{ height:6px; border-radius:9px; margin-top:clamp(2.5rem, 5vw, 4rem); background:linear-gradient(90deg, #2A1B18, #5A3A2A 25%, #9C6B45 55%, var(--mel) 80%, var(--mel-2)); position:relative }
 .esp .gradiente span{ position:absolute; top:14px; font-size:.8rem; color:#B9A39A; letter-spacing:.12em; text-transform:uppercase }
@@ -215,8 +211,7 @@ section{ position:relative; padding:clamp(5rem, 10vw, 8.5rem) 0; scroll-margin-t
 .filtros button{ min-height:44px; padding:0 1.2em; border-radius:999px; border:1px solid var(--linha); font-size:.95rem; background:rgba(255,255,255,.5); transition:background .25s, color .25s, border-color .25s }
 .filtros button[aria-pressed="true"]{ background:var(--tinta); color:#fff; border-color:var(--tinta) }
 .galeria{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(12px, 1.6vw, 22px) }
-@media (min-width:901px){ .galeria{ grid-template-columns:repeat(4, minmax(0,1fr)) } .galeria .item:nth-child(4n+2), .galeria .item:nth-child(4n+4){ margin-top:3rem } }
-@media (max-width:900px){ .galeria .item:nth-child(even){ margin-top:2rem } }
+@media (min-width:901px){ .galeria{ grid-template-columns:repeat(4, minmax(0,1fr)) } }
 .galeria .item .arco{ aspect-ratio:9/14 }
 .galeria .item{ transition:opacity .35s }
 .galeria .item[hidden]{ display:none }
@@ -235,7 +230,7 @@ section{ position:relative; padding:clamp(5rem, 10vw, 8.5rem) 0; scroll-margin-t
   .salao .grade{ grid-template-columns:1.35fr .65fr; align-items:start }
   .salao .duas{ grid-template-columns:1fr; }
   .salao .duas figure:last-child{ display:none }
-  .salao .duas .arco{ aspect-ratio:3/4 }
+  .salao .duas .arco{ aspect-ratio:.642 }   /* mesma altura da foto larga ao lado */
 }
 .salao .itens{ display:grid; gap:.2rem; margin-top:2rem; list-style:none }
 .salao .itens li{ display:flex; gap:.8rem; align-items:baseline; padding:.7rem 0; border-bottom:1px solid var(--linha) }
@@ -266,7 +261,7 @@ section{ position:relative; padding:clamp(5rem, 10vw, 8.5rem) 0; scroll-margin-t
 .horas li.fechado span:last-child{ color:#A0898F }
 .end{ font-family:var(--serif); font-size:clamp(1.8rem, 3vw, 2.4rem); line-height:1.15 }
 .contato .acoes{ display:flex; flex-wrap:wrap; gap:12px; margin-top:1.5rem }
-.mapa{ margin-top:2rem; border-radius:28px; overflow:hidden; aspect-ratio:16/10; background:var(--bg-2); display:grid; place-items:center; position:relative }
+.mapa{ margin-top:2rem; border-radius:28px; overflow:hidden; clip-path:inset(0 round 28px); isolation:isolate; aspect-ratio:16/10; background:var(--bg-2); display:grid; place-items:center; position:relative }
 .mapa iframe{ position:absolute; inset:0; width:100%; height:100%; border:0 }
 .contato .redes{ margin-top:1.5rem; display:grid; gap:.4rem; color:var(--tinta-2) }
 .contato .redes a{ color:var(--marca-ink) }
@@ -291,10 +286,9 @@ footer img{ width:8rem }
 
 <!-- abertura -->
 <div class="intro" id="intro" aria-hidden="true">
-  <canvas id="intro-fios"></canvas>
   <div class="marca">
-    <img class="txt" src="img/logo-texto-dark.webp" alt="" width="700" height="196">
-    <img class="fig" src="img/logo-figura.webp" alt="" width="400" height="454">
+    <img class="txt" src="img/logo-texto.svg" alt="" width="3058" height="858">
+    <img class="fig" src="img/logo-figura.svg" alt="" width="1091" height="1190">
   </div>
   <p class="toque">Toque para pular</p>
 </div>
@@ -526,7 +520,7 @@ footer img{ width:8rem }
           <li data-d="1" class="fechado"><span>Segunda</span><span>Fechado</span></li>
         </ul>
         <div class="mapa" id="mapa">
-          <button class="bt bt-sec" type="button" id="ver-mapa">Mostrar o mapa</button>
+          <iframe title="Mapa do Studio Up na R. Passos, 163" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps?q=Studio%20Up%20Cabeleireiro%20e%20Est%C3%A9tica%2C%20R.%20Passos%2C%20163%20-%20Bel%C3%A9m%2C%20S%C3%A3o%20Paulo%20-%20SP&amp;z=16&amp;output=embed"></iframe>
         </div>
       </div>
     </div>
@@ -601,15 +595,6 @@ footer img{ width:8rem }
     const n = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[dia];
     const li = document.querySelector('#horas li[data-d="' + n + '"]'); if (li) li.classList.add('hoje');
   } catch (e) {}
-
-  /* mapa sob demanda */
-  document.getElementById('ver-mapa').addEventListener('click', function () {
-    const f = document.createElement('iframe');
-    f.title = 'Mapa do Studio Up na R. Passos, 163';
-    f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
-    f.src = 'https://www.google.com/maps?q=' + encodeURIComponent('Studio Up Cabeleireiro e Estética, R. Passos, 163 - Belém, São Paulo - SP') + '&output=embed';
-    const m = document.getElementById('mapa'); m.innerHTML = ''; m.appendChild(f);
-  });
 
   /* filtros da galeria */
   const bts = document.querySelectorAll('.filtros button');
@@ -688,7 +673,6 @@ footer img{ width:8rem }
       if (px.closest('.hero')) return;
       gsap.fromTo(px, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: px.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
-    gsap.to('.esp .trio figure:nth-child(2)', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.esp .trio', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.to('.hero .foto', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   });
 
@@ -707,40 +691,11 @@ footer img{ width:8rem }
   window.__introOK = true;
   if (lenis) lenis.stop();
 
-  const cv = document.getElementById('intro-fios'), cx = cv.getContext('2d');
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  let W = 0, Hh = 0, fios = [];
-  function medeIntro() {
-    W = innerWidth; Hh = innerHeight; cv.width = W * dpr; cv.height = Hh * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(140, W / 9)); fios = [];
-    for (let i = 0; i < n; i++) fios.push({ x: (i + Math.random()) / n * W, a: Math.random() * 6.28, f: .006 + Math.random() * .006, amp: 6 + Math.random() * 16, d: Math.random() * .25, c: Math.random() });
-  }
-  medeIntro();
-  const st = { p: 0, sai: 0 };
-  function desenhaIntro() {
-    cx.clearRect(0, 0, W, Hh);
-    const frente = st.p * (W + 240) - 120;           // onde o pente está
-    for (const f of fios) {
-      const atraso = frente - f.x; if (atraso <= 0) continue;
-      const comp = Math.min(1, atraso / 260 - f.d);   // fio cresce de cima para baixo
-      if (comp <= 0) continue;
-      const y1 = Hh * comp;
-      const g = cx.createLinearGradient(0, 0, 0, Hh);
-      g.addColorStop(0, 'rgba(59,38,32,.55)'); g.addColorStop(.55, 'rgba(156,107,69,.5)'); g.addColorStop(1, f.c > .5 ? 'rgba(217,165,102,.6)' : 'rgba(224,21,138,.35)');
-      cx.strokeStyle = g; cx.lineWidth = 1; cx.globalAlpha = 1 - st.sai;
-      cx.beginPath(); cx.moveTo(f.x, -4);
-      for (let y = 0; y <= y1; y += 14) cx.lineTo(f.x + Math.sin(y * f.f + f.a) * f.amp * (y / Hh + .2), y);
-      cx.stroke();
-    }
-    cx.globalAlpha = 1;
-  }
   const txt = intro.querySelector('.txt'), fig = intro.querySelector('.fig');
   let pulando = false;
-  const tl = gsap.timeline({ paused: true, onUpdate: desenhaIntro, onComplete: fimIntro });
-  tl.to(st, { p: 1, duration: 1.25, ease: 'power2.inOut' }, 0)
-    .to(txt, { clipPath: 'inset(0 0% 0 0)', duration: 1.05, ease: 'power2.inOut' }, .12)
-    .to(fig, { opacity: 1, y: 0, duration: .6, ease: 'power2.out' }, 1.0)
-    .to(st, { sai: 1, duration: .5, ease: 'power1.in' }, 1.25)
+  const tl = gsap.timeline({ paused: true, onComplete: fimIntro });
+  tl.to(txt, { clipPath: 'inset(0 0% 0 0)', duration: 1.15, ease: 'power2.inOut' }, .1)
+    .to(fig, { opacity: 1, y: 0, duration: .7, ease: 'power2.out' }, .95)
     .to(intro, { yPercent: -100, duration: .75, ease: 'power3.inOut' }, 2.0);
   tl.call(entraHero, [], 2.15);
   function fimIntro() {
@@ -781,17 +736,21 @@ if (cv && !H.classList.contains('rm')) {
   if (renderer) {
     const scene = new THREE.Scene();
     const cam = new THREE.PerspectiveCamera(35, 1, .1, 50); cam.position.set(0, 0, 10);
-    const N = mobile ? 160 : 320, SEG = 48;
-    const pos = new Float32Array(N * SEG * 2 * 3), aT = new Float32Array(N * SEG * 2), aS = new Float32Array(N * SEG * 2 * 3);
+    const N = mobile ? 160 : 320, SEG = 48, VPF = SEG * 2;   // vértices por fio
+    const pos = new Float32Array(N * VPF * 3), aT = new Float32Array(N * VPF), aS = new Float32Array(N * VPF * 3);
+    const aDesl = new Float32Array(N * VPF * 2);              // (deslocamento, ponto de contato) por fio
+    const fio = [];                                           // física de cada fio
     let k = 0;
     for (let i = 0; i < N; i++) {
       const u = i / (N - 1);
       const base = (u - .5) * 2;             // -1..1 (largura da mecha)
       const seed = Math.random(), len = .75 + Math.random() * .35, z = (Math.random() - .5) * 1.6;
+      fio.push({ base, seed, u, len, off: 0, vel: 0, tc: .5, preso: false });
       for (let s = 0; s < SEG; s++) for (let e = 0; e < 2; e++) {
         const t = (s + e) / SEG;
         pos[k * 3] = base; pos[k * 3 + 1] = t; pos[k * 3 + 2] = z;
         aT[k] = t * len; aS[k * 3] = seed; aS[k * 3 + 1] = len; aS[k * 3 + 2] = u;
+        aDesl[k * 2 + 1] = .5;
         k++;
       }
     }
@@ -799,23 +758,25 @@ if (cv && !H.classList.contains('rm')) {
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     geo.setAttribute('aT', new THREE.BufferAttribute(aT, 1));
     geo.setAttribute('aS', new THREE.BufferAttribute(aS, 3));
-    const uni = { uTime: { value: 0 }, uGold: { value: 0 }, uMouse: { value: new THREE.Vector2(9, 9) }, uW: { value: 6 }, uH: { value: 6 }, uX: { value: 0 }, uAlpha: { value: 0 } };
+    const attDesl = new THREE.BufferAttribute(aDesl, 2); attDesl.setUsage(THREE.DynamicDrawUsage);
+    geo.setAttribute('aDesl', attDesl);
+    const uni = { uTime: { value: 0 }, uGold: { value: 0 }, uW: { value: 6 }, uX: { value: 0 }, uTop: { value: 3 }, uLen: { value: 8 }, uAlpha: { value: 0 } };
     const mat = new THREE.ShaderMaterial({
       uniforms: uni, transparent: true, depthWrite: false,
       vertexShader: `
-        attribute float aT; attribute vec3 aS;
-        uniform float uTime, uW, uH, uX; uniform vec2 uMouse;
+        attribute float aT; attribute vec3 aS; attribute vec2 aDesl;
+        uniform float uTime, uW, uX, uTop, uLen;
         varying float vT; varying vec3 vS; varying float vLuz;
         void main(){
           float t = aT; float sd = aS.x;
           float x = uX + position.x * uW * .5;
-          float y = uH * .55 - t * uH * 1.25;
+          float y = uTop - t * uLen;
           // ondas do cabelo: maiores nas pontas
-          float onda = sin(t * 9.0 + sd * 6.28 + uTime * .7) * .22 * t + sin(t * 3.0 + uTime * .35 + aS.z * 3.0) * .55 * t * t;
-          x += onda;
-          // o mouse "penteia": afasta os fios perto dele
-          vec2 d = vec2(x, y) - uMouse; float r = length(d);
-          x += normalize(d + 1e-4).x * .9 * exp(-r * r * 1.6) * t;
+          x += sin(t * 9.0 + sd * 6.28 + uTime * .7) * .22 * t + sin(t * 3.0 + uTime * .35 + aS.z * 3.0) * .55 * t * t;
+          // o dedo: o fio dobra da raiz até o ponto de contato e o resto acompanha pendurado
+          float tc = max(aDesl.y, .05);
+          float curva = t < tc ? smoothstep(0., 1., t / tc) : 1.0 + (t - tc) * .15;
+          x += aDesl.x * curva;
           // brilho que corre na mecha, como cabelo escovado
           vLuz = smoothstep(.0, .9, sin(t * 2.2 - uTime * .6 + aS.z * 1.5) * .5 + .5);
           vT = t; vS = aS;
@@ -837,37 +798,111 @@ if (cv && !H.classList.contains('rm')) {
     });
     scene.add(new THREE.LineSegments(geo, mat));
 
+    // tela (px) -> mundo (unidades da cena no plano z=0)
     let w = 0, h = 0, halfW = 1, halfH = 1;
+    const mundoX = px => (px / w * 2 - 1) * halfW, mundoY = py => -(py / h * 2 - 1) * halfH;
     function tamanho() {
       const r = hero.getBoundingClientRect(); w = r.width; h = r.height;
       renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2, 2560 / innerWidth));
       renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
       halfH = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.position.z; halfW = halfH * cam.aspect;
-      uni.uH.value = halfH * 2;
-      if (w > 900) { uni.uW.value = halfW * 1.15; uni.uX.value = halfW * .42; }   // à direita, atrás da foto
-      else { uni.uW.value = halfW * 2.3; uni.uX.value = 0; }
+      const fotoEl = hero.querySelector('.foto');
+      fotoEl.style.marginLeft = '';
+      const foto = fotoEl.getBoundingClientRect();
+      if (w > 900) {
+        // a mecha começa depois do texto (título, texto e botões), nunca atrás dele, e vai até a borda direita
+        let dir = 0;
+        hero.querySelectorAll('.txt-h > *').forEach(el => { const b = el.getBoundingClientRect(); if (b.width) dir = Math.max(dir, b.right - r.left); });
+        const esq = mundoX(dir + 70) + .35, dirM = halfW * 1.04;   // .35 = folga para as ondas
+        uni.uW.value = Math.max(.5, dirM - esq); uni.uX.value = (esq + dirM) / 2;
+        uni.uTop.value = halfH * 1.1; uni.uLen.value = halfH * 2.5;
+        // a foto vai para o centro da mecha (sem passar da borda da tela)
+        const centroPx = (uni.uX.value / halfW + 1) / 2 * w;
+        const atual = (foto.left + foto.right) / 2 - r.left;
+        const maxDesl = (w - 24) - (foto.right - r.left);
+        fotoEl.style.marginLeft = Math.min(centroPx - atual, maxDesl) * 2 + 'px';
+      } else {
+        // no celular, os fios ficam só atrás da foto, abaixo do texto
+        const topo = foto.top - r.top - 40;
+        uni.uW.value = halfW * 2.3; uni.uX.value = 0;
+        uni.uTop.value = mundoY(topo); uni.uLen.value = (uni.uTop.value + halfH) * 1.15;
+      }
     }
     tamanho(); addEventListener('resize', tamanho);
+    addEventListener('load', tamanho);
+    if (document.fonts) document.fonts.ready.then(tamanho);
 
+    /* ---------- o dedo ---------- */
+    const dedo = { x: 0, y: 0, px: 0, ativo: false, ultimo: 0, ok: false };
     addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
       const r = cv.getBoundingClientRect();
-      uni.uMouse.value.set(((e.clientX - r.left) / r.width * 2 - 1) * halfW, -((e.clientY - r.top) / r.height * 2 - 1) * halfH);
+      const nx = mundoX(e.clientX - r.left), ny = mundoY(e.clientY - r.top);
+      if (!dedo.ok) { dedo.px = nx; dedo.ok = true; }
+      dedo.x = nx; dedo.y = ny;
+      dedo.ativo = e.clientY >= r.top && e.clientY <= r.bottom;
+      dedo.ultimo = performance.now();
     }, { passive: true });
+    H.addEventListener('mouseleave', () => { dedo.ativo = false; });
+
+    const RAIO = .16, ARRASTO = .9;   // espessura do dedo e quanto o fio aguenta ser arrastado antes de escorregar
+    function fisica(dt, tempo) {
+      if (performance.now() - dedo.ultimo > 1500) dedo.ativo = false;
+      const mov = dedo.x - dedo.px; dedo.px = dedo.x;
+      const W2 = uni.uW.value * .5, X0 = uni.uX.value, top = uni.uTop.value, L = uni.uLen.value;
+      let mudou = false;
+      for (let i = 0; i < N; i++) {
+        const f = fio[i];
+        // ponto do fio na altura do dedo
+        const t = (top - dedo.y) / L;
+        let tocando = false;
+        if (dedo.ativo && t > .02 && t < f.len * .95) {
+          const onda = Math.sin(t * 9 + f.seed * 6.28 + tempo * .7) * .22 * t + Math.sin(t * 3 + tempo * .35 + f.u * 3) * .55 * t * t;
+          const xr = X0 + f.base * W2 + onda;                 // onde o fio estaria parado
+          const curva = Math.min(1, t / Math.max(f.tc, .05));
+          const xa = xr + f.off * curva;                      // onde ele está agora
+          const d = xa - dedo.x;
+          if (Math.abs(d) < RAIO || (f.preso && (Math.abs(d) < RAIO * 1.6 || Math.sign(d) !== f.lado))) {
+            // o dedo encosta: o fio vai para a borda do dedo, do lado em que estava
+            if (!f.preso) { f.lado = Math.sign(d - mov * 2) || 1; f.preso = true; f.tc = t; }
+            const alvo = dedo.x + f.lado * RAIO - xr;
+            if (Math.abs(alvo) < ARRASTO) {
+              const novo = f.off + (alvo / Math.max(curva, .2) - f.off) * .5;
+              f.vel = (novo - f.off) / Math.max(dt, .001) * .35; f.off = novo; tocando = true;
+            }
+          }
+        }
+        if (!tocando) {
+          // solto: cai de volta balançando, como cabelo
+          f.preso = false;
+          if (f.off !== 0 || f.vel !== 0) {
+            const acc = -26 * f.off - 3.2 * f.vel;
+            f.vel += acc * dt; f.off += f.vel * dt;
+            if (Math.abs(f.off) < 1e-4 && Math.abs(f.vel) < 1e-3) { f.off = 0; f.vel = 0; }
+          }
+        }
+        if (f.off !== f.ultimoOff || f.tc !== f.ultimoTc) {
+          f.ultimoOff = f.off; f.ultimoTc = f.tc; mudou = true;
+          for (let v = i * VPF, fim = v + VPF; v < fim; v++) { aDesl[v * 2] = f.off; aDesl[v * 2 + 1] = f.tc; }
+        }
+      }
+      if (mudou) attDesl.needsUpdate = true;
+    }
 
     let visivel = true, pronto = false;
     new IntersectionObserver(([e]) => { visivel = e.isIntersecting; }).observe(hero);
-    const comeca = () => { pronto = true; };
+    const comeca = () => { pronto = true; tamanho(); };
     if (document.getElementById('intro')) addEventListener('su:pronto', comeca, { once: true }); else comeca();
     setTimeout(comeca, 4500);
 
     const relogio = new THREE.Clock(); let alvoGold = 0;
     function loop() {
       requestAnimationFrame(loop);
-      if (!pronto || !visivel || document.hidden) return;
+      if (!pronto || !visivel || document.hidden) { relogio.getDelta(); return; }
       const dt = Math.min(relogio.getDelta(), .05);
       uni.uTime.value += dt;
       uni.uAlpha.value = Math.min(1, uni.uAlpha.value + dt * .8);
+      if (!mobile) { fisica(dt / 2, uni.uTime.value); fisica(dt / 2, uni.uTime.value); }
       // ilumina sozinha ao entrar e mais um pouco com a rolagem
       const rol = Math.min(1, Math.max(0, scrollY / (h * .8)));
       alvoGold = Math.min(1, .35 + uni.uTime.value * .06 + rol * .65);
@@ -875,7 +910,7 @@ if (cv && !H.classList.contains('rm')) {
       renderer.render(scene, cam);
     }
     loop();
-    window.SITE && (window.SITE.fios = { uni, tamanho, renderer, scene, cam });
+    window.SITE && (window.SITE.fios = { uni, tamanho, renderer, scene, cam, fio, dedo });
   }
 }
 </script>
