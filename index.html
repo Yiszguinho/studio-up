@@ -48,7 +48,7 @@ setTimeout(function () { if (!window.__animOK) document.documentElement.classLis
 @media (min-width:3201px){ html{ font-size:200% } }
 
 *{ box-sizing:border-box; margin:0; padding:0 }
-html{ background:var(--bg); color:var(--tinta); -webkit-text-size-adjust:100%; overflow-x:clip }
+html{ background:var(--bg); color:var(--tinta); -webkit-text-size-adjust:100%; overflow-x:clip; scrollbar-gutter:stable }   /* a barra de rolagem que volta depois da abertura não estreita a página (a foto do topo pulava) */
 body{ font-family:var(--sans); font-weight:400; font-size:1.0625rem; line-height:1.6; background:var(--bg); overflow-x:clip }
 img{ display:block; max-width:100%; height:auto }
 a{ color:inherit }
@@ -646,6 +646,27 @@ footer img{ width:8rem }
   </div>
 </div>
 
+<script>
+/* computador: a foto do topo vai para o centro da mecha 3D. A conta usa só o layout (offset*), nunca a posição
+   animada (mouse, entrada, fontes), e roda antes da primeira pintura: assim a foto não dá pulinho depois. */
+window.fotoTopo = function () {
+  var hero = document.querySelector('.hero'), wrap = hero && hero.querySelector('.wrap'), txt = wrap && wrap.querySelector('.txt-h'), foto = wrap && wrap.querySelector('.foto');
+  if (!foto) return;
+  var w = hero.clientWidth, h = hero.clientHeight;
+  if (w <= 900 || !h) { foto.style.marginLeft = ''; return; }
+  var halfW = Math.tan(17.5 * Math.PI / 180) * 10 * w / h;      // a mesma câmera da cena (fov 35, z 10)
+  var pxUn = w / (2 * halfW);
+  var dir = wrap.offsetLeft + txt.offsetLeft + txt.offsetWidth;    // fim da coluna de texto
+  var centro = ((dir + 70 + .35 * pxUn) + (w / 2 + halfW * 1.04 * pxUn)) / 2;
+  var antes = foto.style.marginLeft; foto.style.marginLeft = '';
+  var fl = wrap.offsetLeft + foto.offsetLeft, fr = fl + foto.offsetWidth;
+  var margem = parseFloat(getComputedStyle(wrap).paddingRight) || 24;
+  var novo = Math.min(centro - (fl + fr) / 2, (w - margem) - fr) * 2;
+  foto.style.marginLeft = (Math.abs(novo - (parseFloat(antes) || 0)) < 1 && antes) ? antes : novo.toFixed(1) + 'px';
+};
+fotoTopo();
+addEventListener('resize', fotoTopo);
+</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
@@ -1014,21 +1035,15 @@ if (cv && !H.classList.contains('rm')) {
       renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
       halfH = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.position.z; halfW = halfH * cam.aspect;
       const fotoEl = hero.querySelector('.foto');
-      fotoEl.style.marginLeft = '';
+      if (window.fotoTopo) fotoTopo();   // a foto do computador é posicionada só pelo layout, sem pulo
       const foto = fotoEl.getBoundingClientRect();
       if (w > 900) {
         // a mecha começa depois do texto (título, texto e botões), nunca atrás dele, e vai até a borda direita
-        let dir = 0;
-        hero.querySelectorAll('.txt-h > *').forEach(el => { const b = el.getBoundingClientRect(); if (b.width) dir = Math.max(dir, b.right - r.left); });
+        const wrapEl = hero.querySelector('.wrap'), txtEl = hero.querySelector('.txt-h');
+        const dir = wrapEl.offsetLeft + txtEl.offsetLeft + txtEl.offsetWidth;   // só o layout: o mouse e as fontes não mudam a conta
         const esq = mundoX(dir + 70) + .35, dirM = halfW * 1.04;   // .35 = folga para as ondas
         uni.uW.value = Math.max(.5, dirM - esq); uni.uX.value = (esq + dirM) / 2;
         uni.uTop.value = halfH * 1.1; uni.uLen.value = halfH * 2.5;
-        // a foto vai para o centro da mecha (sem passar da borda da tela)
-        const centroPx = (uni.uX.value / halfW + 1) / 2 * w;
-        const atual = (foto.left + foto.right) / 2 - r.left;
-        const margem = parseFloat(getComputedStyle(hero.querySelector('.wrap')).paddingRight) || 24;   // a mesma margem lateral do site
-        const maxDesl = (w - margem) - (foto.right - r.left);
-        fotoEl.style.marginLeft = Math.min(centroPx - atual, maxDesl) * 2 + 'px';
       } else {
         // no celular, a foto fica no meio da mecha: o mesmo tanto de cabelo acima e abaixo dela
         // (o deslocamento da animação de entrada não conta: medimos a foto no lugar final)
