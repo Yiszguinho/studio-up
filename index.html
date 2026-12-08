@@ -130,9 +130,10 @@ footer .ic-l a:hover{ background:#fff; border-color:var(--marca) }
 .intro{ position:fixed; inset:0; z-index:120; background:var(--bg); display:grid; place-items:center; overflow:hidden; animation:introSai 0s 7s forwards }
 @keyframes introSai{ to{ visibility:hidden; pointer-events:none } }
 html.travado{ overflow:hidden }
-.intro .marca{ position:relative; width:min(78vw, 36rem); display:grid; justify-items:center; gap:1.6rem }
+.intro .marca{ position:relative; width:min(78vw, 36rem, 92vh); display:grid; justify-items:center; gap:clamp(.9rem, 4vh, 1.6rem) }
 .intro .txt{ width:100%; clip-path:inset(0 100% 0 0) }
 .intro .fig{ width:30%; opacity:0; transform:translateY(16px);
+  translate:-7% 0;   /* o peso da figura (cabeça e pescoço) fica à direita do desenho: compensa para ela ficar no eixo do texto */
   -webkit-mask-image:linear-gradient(to bottom, #000 82%, transparent); mask-image:linear-gradient(to bottom, #000 82%, transparent) }
 .intro .toque{ position:absolute; bottom:max(24px, env(safe-area-inset-bottom)); left:0; right:0; text-align:center; font-family:var(--mono); font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:var(--tinta-2) }
 .intro .pct{ display:inline-block; min-width:3.2em; color:var(--marca-ink); font-variant-numeric:tabular-nums }
@@ -158,6 +159,13 @@ html:not(.js) .intro, .sem-intro .intro, .rm .intro{ display:none }
   .topo .bt-wa span.l{ display:inline }
 }
 @media (max-width:900px){ .topo .bt-wa{ display:none } }
+/* menu sanduíche no cabeçalho (só no celular) */
+.topo .bt-menu{ grid-column:3; justify-self:end; display:inline-flex; align-items:center; gap:.6em; height:46px; padding:0 1.05em 0 1.15em; border-radius:999px;
+  border:1px solid var(--linha); background:rgba(255,255,255,.75); font-size:.9rem; font-weight:500; color:var(--tinta); transition:background .25s, border-color .25s }
+.topo .bt-menu::before{ content:"Menu" }
+.topo .bt-menu i{ display:block; width:18px; height:1.5px; background:currentColor; box-shadow:0 5.5px 0 currentColor, 0 -5.5px 0 currentColor }
+.topo .bt-menu:active{ background:#fff; border-color:var(--marca) }
+@media (min-width:901px){ .topo .bt-menu{ display:none } }
 
 /* interface leve: barra de progresso (raiz -> pontas) */
 .progresso{ position:fixed; z-index:65; top:env(safe-area-inset-top, 0px); left:0; right:0; height:2px; pointer-events:none;
@@ -166,9 +174,7 @@ html:not(.js) .intro, .sem-intro .intro, .rm .intro{ display:none }
 /* barra inferior do celular */
 .barra{ position:fixed; z-index:70; left:0; right:0; bottom:0; padding:10px var(--padr) calc(10px + env(safe-area-inset-bottom, 0px)) var(--pad); display:flex; gap:10px;
   background:linear-gradient(to top, rgba(251,243,241,.97) 60%, rgba(251,243,241,0)); }
-.barra .bt{ flex:1; min-height:52px }
-.barra .bt-menu{ flex:0 0 auto; width:56px; padding:0; border:1px solid var(--linha); background:#fff }
-.barra .bt-menu i{ display:block; width:20px; height:1.5px; background:var(--tinta); box-shadow:0 6px 0 var(--tinta), 0 -6px 0 var(--tinta) }
+.barra .bt{ flex:1; min-height:54px; font-size:1.05rem }
 @media (min-width:901px){ .barra{ display:none } }
 
 /* menu em folha que sobe */
@@ -192,7 +198,8 @@ html:not(.js) .intro, .sem-intro .intro, .rm .intro{ display:none }
 .hero .wrap{ position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1fr); gap:2rem; align-content:center; padding-top:1.5rem; padding-bottom:7rem }
 .hero .txt-h{ text-align:center }
 .hero .logo-h{ width:min(15rem, 62vw); margin:0 auto .6rem }
-.hero h1{ font-size:clamp(2.6rem, min(6.2vw, 10.5vh), 5.6rem); margin:.25em 0 .35em }
+.hero h1{ font-size:clamp(2.6rem, min(6.2vw, 10.5vh), 5.6rem); margin:.25em 0 .35em; text-wrap:balance }
+.hero .lead{ text-wrap:pretty }
 .hero .acoes{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:1.6rem }
 .hero .prova{ display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem 1.4rem; margin-top:1.6rem; font-size:.95rem; color:var(--tinta-2) }
 .hero .prova b{ color:var(--tinta); font-weight:600 }
@@ -211,6 +218,9 @@ html:not(.js) .intro, .sem-intro .intro, .rm .intro{ display:none }
   .hero .logo-h{ width:min(11.5rem, 52vw) }
   .hero .acoes .bt-sec{ display:none }
   .hero .wrap{ gap:1.5rem; padding-bottom:6.5rem }
+  /* a primeira tela do celular mostra só o texto: a foto (com o cabelo atrás) começa logo abaixo da dobra */
+  .hero .txt-h{ min-height:calc(100svh - var(--topo) - env(safe-area-inset-top, 0px) - 1.5rem); padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px));
+    display:flex; flex-direction:column; justify-content:center; align-items:center }
 }
 @media (max-width:900px) and (max-height:680px){
   .hero .logo-h{ width:min(9rem, 44vw) }
@@ -353,7 +363,7 @@ footer img{ width:8rem }
     <img class="txt" src="img/logo-texto.svg" alt="" width="3058" height="858">
     <img class="fig" src="img/logo-figura.svg" alt="" width="1091" height="1190">
   </div>
-  <p class="toque"><span class="pct"><b>0</b>%</span> · Toque para pular</p>
+  <p class="toque"><span class="pct"><b>0</b>%</span></p>
 </div>
 
 <header class="topo" id="topo">
@@ -370,6 +380,7 @@ footer img{ width:8rem }
       <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
       <span class="l">Agendar</span>
     </a>
+    <button class="bt-menu" type="button" id="abrir-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="folha"><i></i></button>
   </div>
 </header>
 <div class="progresso" aria-hidden="true"></div>
@@ -382,8 +393,8 @@ footer img{ width:8rem }
   <div class="wrap">
     <div class="txt-h">
       <img class="logo-h rv" src="img/logo-dark.webp" alt="Studio Up Rose Lima" width="900" height="686" fetchpriority="high">
-      <h1>Salão de beleza <em>no Belenzinho</em></h1>
-      <p class="lead rv">Cabelo, mechas, penteados, maquiagem, unhas, depilação e estética no mesmo lugar. Especialistas em morena iluminada.</p>
+      <h1>Entre como está, saia <em>iluminada</em></h1>
+      <p class="lead rv">Salão especialista em morena iluminada no Belenzinho. Corte, mechas, penteados, maquiagem, unhas e estética no mesmo lugar.</p>
       <div class="acoes rv">
         <a class="bt bt-wa" data-wa="Olá! Vim pelo site e quero agendar um horário." href="https://wa.me/5511966506199" target="_blank" rel="noopener">
           <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
@@ -612,13 +623,12 @@ footer img{ width:8rem }
   </div>
 </footer>
 
-<!-- celular: barra e menu -->
+<!-- celular: barra de baixo (só o WhatsApp) e menu -->
 <div class="barra">
   <a class="bt bt-wa" data-wa="Olá! Vim pelo site e quero agendar um horário." href="https://wa.me/5511966506199" target="_blank" rel="noopener">
     <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
     Agendar pelo WhatsApp
   </a>
-  <button class="bt bt-menu" type="button" id="abrir-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="folha"><i></i></button>
 </div>
 <div class="folha" id="folha" role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent>
   <div class="veu" data-fechar></div>
@@ -836,13 +846,20 @@ footer img{ width:8rem }
   });
 
   /* entrada do topo (depois da abertura) */
-  const heroEls = document.querySelectorAll('.hero .rv');
+  // no celular a foto do topo fica fora da primeira tela e só entra quando a pessoa rola até ela
+  const celular = matchMedia('(max-width: 900px)').matches;
+  const fotoTopo0 = document.querySelector('.hero .foto');
+  const heroEls = [...document.querySelectorAll('.hero .rv')].filter(el => !(celular && el === fotoTopo0));
   let entrou = false;
   function entraHero() {
     if (entrou) return; entrou = true;
     gsap.to(heroEls, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: .08, overwrite: 'auto' });
     if (temSplit) fontes.then(() => divide(h1, false));
-    setTimeout(() => document.querySelectorAll('.hero .brilho').forEach(acende), 450);
+    if (celular) ScrollTrigger.create({ trigger: fotoTopo0, start: 'top 92%', once: true, onEnter: () => {
+      gsap.to(fotoTopo0, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', overwrite: 'auto' });
+      setTimeout(() => acende(fotoTopo0.querySelector('.brilho')), 300);
+    } });
+    else setTimeout(() => document.querySelectorAll('.hero .brilho').forEach(acende), 450);
     window.dispatchEvent(new Event('su:pronto'));
   }
 
@@ -916,6 +933,7 @@ if (cv && !H.classList.contains('rm')) {
   try { renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'high-performance' }); }
   catch (e) { renderer = null; }
   if (!renderer) { cv.style.display = 'none'; avisaCena(); }
+  if (renderer) renderer.setClearColor(0x000000, 0);   // limpar o canvas deixa transparente, nunca preto
   if (renderer) {
     const scene = new THREE.Scene();
     const cam = new THREE.PerspectiveCamera(35, 1, .1, 50); cam.position.set(0, 0, 10);
@@ -1016,8 +1034,12 @@ if (cv && !H.classList.contains('rm')) {
         const maxDesl = (w - margem) - (foto.right - r.left);
         fotoEl.style.marginLeft = Math.min(centroPx - atual, maxDesl) * 2 + 'px';
       } else {
-        // no celular, os fios ficam só atrás da foto, abaixo do texto
-        const topo = foto.top - r.top - 40;
+        // no celular, a foto fica no meio da mecha: o mesmo tanto de cabelo acima e abaixo dela
+        // (o deslocamento da animação de entrada não conta: medimos a foto no lugar final)
+        const ty = window.gsap ? (parseFloat(gsap.getProperty(fotoEl, 'y')) || 0) : 0;
+        const fTop = foto.top - ty, fBot = foto.bottom - ty;
+        const folga = Math.max(90, r.bottom - fBot);
+        const topo = fTop - r.top - folga;
         uni.uW.value = halfW * 2.3; uni.uX.value = 0;
         uni.uTop.value = mundoY(topo); uni.uLen.value = (uni.uTop.value + halfH) * 1.15;
       }
@@ -1130,13 +1152,20 @@ if (cv && !H.classList.contains('rm')) {
       .to(D, { ...POSES[1] }).to(D, { ...POSES[2] });
     const estado = { p: 0, alvo: 0 };
 
-    const relogio = new THREE.Clock();
+    const relogio = new THREE.Clock(); let vazio = false; const fotoCel = hero.querySelector('.foto');
     function loop() {
       requestAnimationFrame(loop);
       if (!pronto || !visivel || document.hidden) { relogio.getDelta(); return; }
       const dt = Math.min(relogio.getDelta(), .05);
       uni.uTime.value += dt;
-      uni.uAlpha.value = Math.min(1, uni.uAlpha.value + dt * .8);
+      if (mobile) {
+        // no celular a mecha não aparece na primeira tela: surge aos poucos depois que a pessoa rola
+        const ft = fotoCel.getBoundingClientRect().top;
+        const alvoA = ss(innerHeight * 1.02, innerHeight * .55, ft);
+        uni.uAlpha.value += (alvoA - uni.uAlpha.value) * Math.min(1, dt * 4);
+        if (alvoA === 0 && uni.uAlpha.value < .004) { uni.uAlpha.value = 0; if (!vazio) { renderer.clear(); vazio = true; } return; }
+        vazio = false;
+      } else uni.uAlpha.value = Math.min(1, uni.uAlpha.value + dt * .8);
       // a entrada leva à pose do meio em ~4 s; a rolagem do topo leva à última
       const rol = Math.min(1, Math.max(0, scrollY / (h * .8)));
       estado.alvo = Math.max(Math.min(.5, uni.uTime.value * .12), rol > 0 ? .5 + rol * .5 : 0);
