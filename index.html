@@ -135,8 +135,6 @@ html.travado{ overflow:hidden }
 .intro .fig{ width:30%; opacity:0; transform:translateY(16px);
   translate:-7% 0;   /* o peso da figura (cabeça e pescoço) fica à direita do desenho: compensa para ela ficar no eixo do texto */
   -webkit-mask-image:linear-gradient(to bottom, #000 82%, transparent); mask-image:linear-gradient(to bottom, #000 82%, transparent) }
-.intro .toque{ position:absolute; bottom:max(24px, env(safe-area-inset-bottom)); left:0; right:0; text-align:center; font-family:var(--mono); font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:var(--tinta-2) }
-.intro .pct{ display:inline-block; min-width:3.2em; color:var(--marca-ink); font-variant-numeric:tabular-nums }
 html:not(.js) .intro, .sem-intro .intro, .rm .intro{ display:none }
 
 /* ---------- topo ---------- */
@@ -363,7 +361,6 @@ footer img{ width:8rem }
     <img class="txt" src="img/logo-texto.svg" alt="" width="3058" height="858">
     <img class="fig" src="img/logo-figura.svg" alt="" width="1091" height="1190">
   </div>
-  <p class="toque"><span class="pct"><b>0</b>%</span></p>
 </div>
 
 <header class="topo" id="topo">
@@ -871,7 +868,7 @@ footer img{ width:8rem }
   if (lenis) lenis.stop();
   H.classList.add('travado');
 
-  const txt = intro.querySelector('.txt'), fig = intro.querySelector('.fig'), pctEl = intro.querySelector('.pct b');
+  const txt = intro.querySelector('.txt'), fig = intro.querySelector('.fig');
   const fotoTopo = document.querySelector('.hero .foto img');
   const espera = ms => new Promise(r => setTimeout(r, ms));
   const decodifica = img => (img.decode ? img.decode() : Promise.resolve()).catch(() => {});
@@ -882,7 +879,7 @@ footer img{ width:8rem }
     new Promise(r => { if (window.__cena) r(); else addEventListener('su:cena', r, { once: true }); })
   ];
   const mostra = { v: 0 };
-  const desenha = () => { pctEl.textContent = Math.round(mostra.v * 100); txt.style.clipPath = 'inset(0 ' + (100 - mostra.v * 100).toFixed(2) + '% 0 0)'; };
+  const desenha = () => { txt.style.clipPath = 'inset(0 ' + (100 - mostra.v * 100).toFixed(2) + '% 0 0)'; };
   const anda = v => gsap.to(mostra, { v: Math.max(v, mostra.v), duration: .9, ease: 'power2.out', overwrite: 'auto', onUpdate: desenha });
   let feitas = 0;
   tarefas.forEach(t => Promise.resolve(t).catch(() => {}).then(() => { feitas++; anda(feitas / tarefas.length * .96); }));
@@ -891,7 +888,6 @@ footer img{ width:8rem }
   const tl = gsap.timeline({ paused: true, onComplete: fimIntro });
   tl.to(mostra, { v: 1, duration: .45, ease: 'power2.out', onUpdate: desenha, overwrite: 'auto' })
     .to(fig, { opacity: 1, y: 0, duration: .7, ease: 'power2.out' }, '-=.1')
-    .to(intro.querySelector('.toque'), { autoAlpha: 0, duration: .3 }, '<.2')
     .to(intro, { yPercent: -100, duration: .75, ease: 'power3.inOut' }, '+=.25');
   tl.call(entraHero, [], '-=.6');
   function fimIntro() {
